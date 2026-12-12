@@ -7,7 +7,11 @@ pub extern fn SetMasterVolume(volume: f32) void;
 pub extern fn GetMasterVolume() f32;
 
 pub extern fn LoadWave(fileName: [*]const char) Wave;
-pub extern fn LoadWaveFromMemory(fileType: [*]const char, fileData: [*]const u8, dataSize: i32) Wave;
+pub extern fn LoadWaveFromMemory(
+  fileType: [*]const char,
+  fileData: [*]const u8,
+  dataSize: i32,
+) Wave;
 pub extern fn IsWaveValid(wave: Wave) bool;
 pub extern fn LoadSound(fileName: [*]const char) Sound;
 pub extern fn LoadSoundFromWave(wave: Wave) Sound;
@@ -35,7 +39,11 @@ pub extern fn LoadWaveSamples(wave: Wave) [*]f32;
 pub extern fn UnloadWaveSamples(samples: [*]f32) void;
 
 pub extern fn LoadMusicStream(fileName: [*]const char) Music;
-pub extern fn LoadMusicStreamFromMemory(fileType: [*]const char, data: [*]const u8, dataSize: i32) Music;
+pub extern fn LoadMusicStreamFromMemory(
+  fileType: [*]const char,
+  data: [*]const u8,
+  dataSize: i32,
+) Music;
 pub extern fn IsMusicValid(music: Music) bool;
 pub extern fn UnloadMusicStream(music: Music) void;
 pub extern fn PlayMusicStream(music: Music) void;

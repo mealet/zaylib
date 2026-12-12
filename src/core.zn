@@ -84,8 +84,19 @@ pub extern fn LoadShaderFromMemory(vsCode: [*]const char, fsCode: [*]const char)
 pub extern fn IsShaderValid(shader: Shader) bool;
 pub extern fn GetShaderLocation(shader: Shader, uniformName: [*]const char) i32;
 pub extern fn GetShaderLocationAttrib(shader: Shader, attribName: [*]const char) i32;
-pub extern fn SetShaderValue(shader: Shader, locIndex: i32, value: *const void, uniformType: i32) void;
-pub extern fn SetShaderValueV(shader: Shader, locIndex: i32, value: *const void, uniformType: i32, count: i32) void;
+pub extern fn SetShaderValue(
+  shader: Shader,
+  locIndex: i32,
+  value: *const void,
+  uniformType: i32,
+) void;
+pub extern fn SetShaderValueV(
+  shader: Shader,
+  locIndex: i32,
+  value: *const void,
+  uniformType: i32,
+  count: i32,
+) void;
 pub extern fn SetShaderValueMatrix(shader: Shader, locIndex: i32, mat: Matrix) void;
 pub extern fn SetShaderValueTexture(shader: Shader, locIndex: i32, texture: Texture2D) void;
 pub extern fn UnloadShader(shader: Shader) void;
@@ -93,7 +104,12 @@ pub extern fn UnloadShader(shader: Shader) void;
 pub extern fn GetScreenToWorldRay(position: Vector2, camera: Camera) Ray;
 pub extern fn GetScreenToWorldRayEx(position: Vector2, camera: Camera, width: i32, height: i32) Ray;
 pub extern fn GetWorldToScreen(position: Vector3, camera: Camera) Vector2;
-pub extern fn GetWorldToScreenEx(position: Vector3, camera: Camera, width: i32, height: i32) Vector2;
+pub extern fn GetWorldToScreenEx(
+  position: Vector3,
+  camera: Camera,
+  width: i32,
+  height: i32,
+) Vector2;
 pub extern fn GetWorldToScreen2D(position: Vector2, camera: Camera2D) Vector2;
 pub extern fn GetScreenToWorld2D(position: Vector2, camera: Camera2D) Vector2;
 pub extern fn GetCameraMatrix(camera: Camera) Matrix;
@@ -142,7 +158,11 @@ pub extern fn FileRename(fileName: [*]const char, fileRename: [*]const char) i32
 pub extern fn FileRemove(fileName: [*]const char) i32;
 pub extern fn FileCopy(srcPath: [*]const char, dstPath: [*]const char) i32;
 pub extern fn FileMove(srcPath: [*]const char, dstPath: [*]const char) i32;
-pub extern fn FileTextReplace(fileName: [*]const char, search: [*]const char, replacement: [*]const char) i32;
+pub extern fn FileTextReplace(
+  fileName: [*]const char,
+  search: [*]const char,
+  replacement: [*]const char,
+) i32;
 pub extern fn FileTextFindIndex(fileName: [*]const char, search: [*]const char) i32;
 pub extern fn FileExists(fileName: [*]const char) bool;
 pub extern fn DirectoryExists(dirPath: [*]const char) bool;
@@ -161,13 +181,21 @@ pub extern fn ChangeDirectory(dirPath: [*]const char) bool;
 pub extern fn IsPathFile(path: [*]const char) bool;
 pub extern fn IsFileNameValid(fileName: [*]const char) bool;
 pub extern fn LoadDirectoryFiles(dirPath: [*]const char) FilePathList;
-pub extern fn LoadDirectoryFilesEx(basePath: [*]const char, filter: [*]const char, scanSubdirs: bool) FilePathList;
+pub extern fn LoadDirectoryFilesEx(
+  basePath: [*]const char,
+  filter: [*]const char,
+  scanSubdirs: bool,
+) FilePathList;
 pub extern fn UnloadDirectoryFiles(files: FilePathList) void;
 pub extern fn IsFileDropped() bool;
 pub extern fn LoadDroppedFiles() FilePathList;
 pub extern fn UnloadDroppedFiles(files: FilePathList) void;
 pub extern fn GetDirectoryFileCount(dirPath: [*]const char) u32;
-pub extern fn GetDirectoryFileCountEx(basePath: [*]const char, filter: [*]const char, scanSubdirs: bool) u32;
+pub extern fn GetDirectoryFileCountEx(
+  basePath: [*]const char,
+  filter: [*]const char,
+  scanSubdirs: bool,
+) u32;
 
 pub extern fn CompressData(data: [*]const u8, dataSize: i32, compDataSize: [*]i32) [*]u8;
 pub extern fn DecompressData(compData: [*]const u8, compDataSize: i32, dataSize: [*]i32) [*]u8;
@@ -207,7 +235,12 @@ pub extern fn GetGamepadButtonPressed() i32;
 pub extern fn GetGamepadAxisCount(gamepad: i32) i32;
 pub extern fn GetGamepadAxisMovement(gamepad: i32, axis: i32) f32;
 pub extern fn SetGamepadMappings(mappings: [*]const char) i32;
-pub extern fn SetGamepadVibration(gamepad: i32, leftMotor: f32, rightMotor: f32, duration: f32) void;
+pub extern fn SetGamepadVibration(
+  gamepad: i32,
+  leftMotor: f32,
+  rightMotor: f32,
+  duration: f32,
+) void;
 
 pub extern fn IsMouseButtonPressed(button: i32) bool;
 pub extern fn IsMouseButtonDown(button: i32) bool;
@@ -240,4 +273,9 @@ pub extern fn GetGesturePinchVector() Vector2;
 pub extern fn GetGesturePinchAngle() f32;
 
 pub extern fn UpdateCamera(camera: [*]Camera, mode: i32) void;
-pub extern fn UpdateCameraPro(camera: [*]Camera, movement: Vector3, rotation: Vector3, zoom: f32) void;
+pub extern fn UpdateCameraPro(
+  camera: [*]Camera,
+  movement: Vector3,
+  rotation: Vector3,
+  zoom: f32,
+) void;
